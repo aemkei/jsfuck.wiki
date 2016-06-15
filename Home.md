@@ -1,4 +1,4 @@
-# JSFuck - How it works
+# JSFuck - How it Works
 
 This wiki should document the different approaches to run any JavaScript with the smallest subset of characters.
 
@@ -118,6 +118,21 @@ Now we can concat characters to new weords.
 "f"+"i"+"n"+"d" // "find"
 ```
 
+## `"e"` – Special Numbers
+
+As we have the chacter "e" from "undefined", we can use that to construct special numbers:
+
+```js
++("1e308")     //  1e+308
++("1e308") +[] // "1e+308"
++("1e309")     //  Infinity
++("1e309") +[] // "Infinity"
+
+```
+
+Resulting chars: `I`,`f`,`i`,`n`,`t`,`y`,`+`.
+
+
 ## `[]["method"]` – Access Methods
 
 Newly combinded characters can form method names. These can be accessed:
@@ -128,17 +143,31 @@ Newly combinded characters can form method names. These can be accessed:
 [] .find
 ```
 
-## `"e"` – Special Numbers
+*Note*: The characters from "undefined", "NaN" and "Infinity" only give us access to this one method `.find`.
 
-As we have the chacter "e" from "undefined", we can use that to construct special numbers:
+## `method+[]` – Method Definitions
+
+We can cast a method to a String and get it's definition:
 
 ```js
-+("1e308")     //  1e+308
-+("1e309")     //  Infinity
-+("1e309") +[] // "Infinity"
-
+[]["find"] +[]
 ```
 
-Resulting chars: `I`,`f`,`i`,`n`,`t`,`y`.
+This will return the following String:
+
+```js
+"function find() { [native code] }"
+```
+
+Resulting characters: 
+
+* `a`,`c`,`d`,`e`,`f`,`i`,`n`,`o`,`t`,`u`,`v`
+* ` `, `{`,`}`,(`,`)`,`[`,`]
+
+Resulting methods: 
+
+* `.concat` 
+* `.find`.
 
 
+**Note**: This is the output for Chrome. Firefox will output a sloghtly different string with additional linebreaks using `\n`.
