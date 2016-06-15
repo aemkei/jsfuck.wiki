@@ -5,25 +5,26 @@ This wiki should document the different approaches to run any JavaScript with th
 Note: Currently W.I.P. for a better explanation, read the [Esolang Wiki](https://esolangs.org/wiki/JSFuck) or watch the [Xchars.js](http://slides.com/sylvainpv/xchars-js/) slides.
 
 
-## `[`,`]` - Brackets
+## `[`,`]` – Brackets
 
 Two use cases: 
 
 1. array literals
 2. property access
 
-### Array literals
+### Array Literals
 
 ```js
 [] // an empty array
 [[]] // an array with one element (another array) 
 ```
 
-### Property access
+### Array Access
 
 ```js
 [][[]] // undefined
 ```
+
 
 Later we will be able to do this:
 
@@ -33,7 +34,7 @@ Later we will be able to do this:
 []["fill"] // [].fill - get methods
 ```
 
-## `+` - Plus
+## `+` – Cast to Number
 
 Three use cases:
 
@@ -73,7 +74,7 @@ Shorter by using ++:
 ++[++[[]][+[]]][+[]] // 2
 ```
 
-## `+[]` - String Casting
+## `+[]` – Casting to String
 
 Casts to String:
 
@@ -85,7 +86,9 @@ Casts to String:
 ++[[]][+[]] +[] // "1"
 ```
 
-as we now have strings, we can get single letters:
+## `[i]` – Get Single Characters
+
+As we have strings, we can get single letters:
 
 ```js
  "undefined"      [  0] // "u"
@@ -93,9 +96,49 @@ as we now have strings, we can get single letters:
 [[][+[]]+[] ][+[]][+[]] // "u"
 ```
 
-or the second letter
-
 ```js
 [[][+[]]+[]][+[]][           1 ] // n
 [[][+[]]+[]][+[]][ ++[[]][+[]] ] // n
 ```
+
+Since we have "NaN" and "undefined", we got the following characters: `N`,`a`,`d`,`e`,`f`,`i`,`n`,`u`.
+
+## `+` – Combine Characters
+
+Now we can concat characters to new weords.
+
+```js
+// can be written using []+ only:
+"undefined"[4] // "f"
+"undefined"[5] // "i"
+"undefined"[6] // "n"
+"undefined"[8] // "d"
+
+// combine using +
+"f"+"i"+"n"+"d" // "find"
+```
+
+## `[]["method"]` – Access Methods
+
+Newly combinded characters can form method names. These can be accessed:
+
+```js
+[]["f"+"i"+"n"+"d"]
+[]["find"]
+[] .find
+```
+
+## `"e"` – Special Numbers
+
+As we have the chacter "e" from "undefined", we can use that to construct special numbers:
+
+```js
++("1e308")     //  1e+308
++("1e309")     //  Infinity
++("1e309") +[] // "Infinity"
+
+```
+
+Resulting chars: `I`,`f`,`i`,`n`,`t`,`y`.
+
+
