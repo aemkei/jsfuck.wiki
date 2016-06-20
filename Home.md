@@ -146,7 +146,7 @@ Now we can concat characters to new weords.
 
 ## `"e"` – Numbers in exponential notation
 
-As we have the chacter "e" from "undefined", we can use exponential notation to construct very big numbers and get a reference to `Infinity`:
+As we have the character "e" from "undefined", we can use exponential notation to construct very big numbers and get a reference to `Infinity`:
 
 ```js
 +("1e309")      //  Infinity
@@ -170,11 +170,11 @@ Newly combinded characters can form method names. These can be accessed using th
 [] .find
 ```
 
-*Note*: The characters from "undefined", "NaN" and "Infinity" only give us access to this one method `.find`.
+*Note*: With the characters from "undefined", "NaN" and "Infinity", the only method we are able to find in the objects we have is `Array.prototype.find`.
 
 ## `method+[]` – Get Method Definitions
 
-We can cast a method to a String and get it's definition:
+We can cast a method to a String and get its definition as a String:
 
 ```js
 []["find"] +[]
@@ -185,6 +185,8 @@ This will return the following String:
 ```js
 "function find() { [native code] }"
 ```
+
+*Note*: String representations of native functions are not part of the ECMAScript standard and slightly differ between browsers. For example, Firefox adds line breaks inside curly braces.
 
 Resulting characters: 
 
