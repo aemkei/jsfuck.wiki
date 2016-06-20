@@ -209,6 +209,92 @@ This will give us access to more characters:
 
 `a`, `e`, `f`, `l`, `r`, `s`, `t`, `u`.
 
+And together with the set above, we will have ` {}()[]INacdefilnorstuvy` with access to these methods:
+
+* `call` 
+* `concat`
+* `constructor`
+* `entries`
+* `every`
+* `fill`
+* `filter`
+* `find`
+* `fontcolor`
+* `includes`
+* `italics`
+* `reduce`
+* `reverse`
+* `slice` 
+* `sort`
+
+*Important:* We should better one of the symbols `=`, `>` or `<` to create booleans, because they are more poweful (see section "Alternatives" below).
+
+## `X["constructor"]` – Instance's Prototype 
+
+With `.constructor` we have a reference to the function that created the instance's prototype.
+
+```js
+0       ["constructor"] // Number
+""      ["constructor"] // String
+[]      ["constructor"] // Array
+false   ["constructor"] // Boolean
+[].find ["constructor"] // Function
+```
+
+Use `+[]` to convert them to strings and we'll get more chars: 
+
+`m`, `b`, `S`, `g`, `B`, `A`, `F`.
+
+… and more methods and properties:
+
+* `arguments`
+* `big`
+* `bind`
+* `bold`
+* `name`
+* `small`
+* `some`
+* `sub`
+* `substr`
+* `substring`
+* `toString` 
+* `trim`
+
+
+## `()` – Parenthesis 
+
+### Calling Methods
+
+Since we have access to methods, we can call them to get more power. To do this we need to introduce two more symbols `(` and `)` here.
+
+Example without arguments:
+
+```js
+""["fontcolor"]()   // "<font color="undefined"></font>"
+[]["entries"]() +[] // "[object Array Iterator]"
+```
+
+New characters:
+
+`j`, `<`, `>`, `=`, `"`, `/`
+
+
+### `i.toString(x)` – Getting More Characters
+
+...
+
+### `Function("code")()` – Evaluate Code
+
+...
+
+### `Function("return this")()` – Window 
+
+... 
+
+
+---
+ 
+
 
 # Alternatives
 
