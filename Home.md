@@ -4,27 +4,25 @@ This wiki should document the different approaches to run any JavaScript with th
 
 Note: Currently W.I.P. for a better explanation, read the [Esolang Wiki](https://esolangs.org/wiki/JSFuck) or watch the [Xchars.js](http://slides.com/sylvainpv/xchars-js/) slides.
 
+## `[]` – Brackets
 
-## `[`,`]` – Brackets
+Let's start with the opening and closing brackets and see what is possible here. They are super useful for this project and it are considered as a core element because they provide a way to 1. deal with arrays and 2. access properties and methods.
 
-Two use cases: 
 
-1. array literals
-2. property access
+### `[]` – Array Literals
 
-### Array Literals
+Create new arrays:
 
 ```js
 [] // an empty array
 [[]] // an array with one element (another array) 
 ```
 
-### Array Access
+### `[X][i]` – Array Access
 
 ```js
-[][[]] // undefined
+[][[]]   // undefined, same as [][""]
 ```
-
 
 Later we will be able to do this:
 
@@ -34,14 +32,11 @@ Later we will be able to do this:
 []["fill"] // [].fill - get methods
 ```
 
-## `+` – Cast to Number
+## `+` – Plus Sign
 
-Three use cases:
+This symbol is useful two, because it allows us to create number, add two values, cancat strings and (combined with '[]') create strings.
 
-1. cast to Number
-2. increment numbers
-3. add two numbers
-4. concat strings
+The current version of JSFuck uses it a lot but we not sure, if they are fundamental.
 
 ### Cast to Number
 
@@ -49,7 +44,7 @@ Three use cases:
 +[] // 0 - the number 0
 ```
 
-increment numbers
+### Increment Numbers
 
 ```
 ++[ 0  ][  0  ] // 1
@@ -60,21 +55,27 @@ increment numbers
 ++[][[]] // ++undefined = NaN
 ```
 
-add two numbers
+### Add Two Numbers
 
 ```js
           1 +           1 // 2
 ++[[]][+[]] + ++[[]][+[]] // 2
 ```
 
-Shorter by using ++:
+A shorter way using ++:
 
 ```js
 ++[          1][  0] // 2
 ++[++[[]][+[]]][+[]] // 2
 ```
 
+Using this technique, we are able to access all digits:
+
+`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`   
+
 ## `+[]` – Casting to String
+
+Combining the brackets and the plus sign, allows us to turn other values into strings.
 
 Casts to String:
 
@@ -88,7 +89,7 @@ Casts to String:
 
 ## `[i]` – Get Single Characters
 
-As we have strings, we can get single letters:
+As we have strings, we can get single characters:
 
 ```js
  "undefined"      [  0] // "u"
@@ -101,7 +102,9 @@ As we have strings, we can get single letters:
 [[][+[]]+[]][+[]][ ++[[]][+[]] ] // n
 ```
 
-Since we have "NaN" and "undefined", we got the following characters: `N`,`a`,`d`,`e`,`f`,`i`,`n`,`u`.
+Since we have "NaN" and "undefined", we got the following characters: 
+
+`N`,`a`,`d`,`e`,`f`,`i`,`n`,`u`.
 
 ## `+` – Combine Characters
 
@@ -130,16 +133,18 @@ As we have the chacter "e" from "undefined", we can use that to construct specia
 
 ```
 
-Resulting chars: `I`,`f`,`i`,`n`,`t`,`y`,`+`.
+Resulting chars: 
+
+`I`,`f`,`i`,`n`,`t`,`y`,`+`.
 
 
 ## `[]["method"]` – Access Methods
 
-Newly combinded characters can form method names. These can be accessed:
+Newly combinded characters can form method names. These can be accessed using the square brackets notation:
 
 ```js
-[]["f"+"i"+"n"+"d"]
-[]["find"]
+[]["f"+"i"+"n"+"d"] // where "f" is the first char of "false" and so on
+[]["find"]          // same as the dot syntax:
 [] .find
 ```
 
