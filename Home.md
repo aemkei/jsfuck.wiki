@@ -72,10 +72,10 @@ undefined === [][ [] ] // will look for property _empty string_ in the array
 
 ### Getting `NaN`
 
-Incrementing `undefined` will result in not-a-number:
+Casting `undefined` to Number will result in not-a-number:
 
 ```
-++[][[]]    // ++undefined = NaN
++[][[]]    // +undefined = NaN
 ```
 
 ### Add Numbers
