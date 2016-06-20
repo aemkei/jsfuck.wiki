@@ -75,7 +75,7 @@ A shorter way using ++:
 
 Using this technique, we are able to access all digits:
 
-`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`   
+`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`
 
 ### `+[]` – Casting to String
 
@@ -180,3 +180,87 @@ Resulting methods:
 
 
 **Note**: This is the output for Chrome. Firefox will output a sloghtly different string with additional linebreaks using `\n`.
+
+
+## `!` – Ampersand
+
+This is the fourth character in the original JSFuck set and used to create booleans. 
+
+
+### `!X` – Create Booleans
+
+The logical "Not" operator can be used to create false and true:
+
+```js
+![]  // false
+!![] // true
+```
+
+### `!X+[]` – Get "true" and "false"
+
+Booleans can be casted to string:
+
+```js
+![]  +[] // "false"
+!![] +[] // "true"
+```
+
+This will give us access to more characters:
+
+`a`, `e`, `f`, `l`, `r`, `s`, `t`, `u`.
+
+
+# Alternatives
+
+
+## Combine Characters
+
+Use `.concat` to combine strings:
+
+```js
+"f"["concat"]("i")["concat"]("l")["concat"]("l") // fill
+```
+
+Problem: We need to combibe "c", "o", "n", "c", "a" and "t" to get "concat". 
+
+## Booleans
+
+The `!` might be replaced by with more "powerful" characters:
+
+### `=` – Boolean + Assign Values
+
+```js
+X == X // true
+X == Y // false
+X = Y  // assign a new value
+```
+
+### `>` – Boolean + Create Numbers
+
+```js 
+X < Y  // true
+X < X  // false
+X << Y // number
+```
+
+A more complex example is to get character "f" with `[]>+` only:
+
+```
+[[ []<[] ] + [] ] [[]<<[]] [[]<<[]]
+[[ false ] + [] ] [     0] [     0]
+[ "false"       ] [     0] [     0]
+  "false"                  [     0]
+```
+
+
+## Numbers
+
+Use booleans and bitshift operators to create numbers:
+
+```js
+true >> false 			// 1
+true << true 				// 2
+true << true << true 	// 4
+```
+
+Problem: Some number (like `5`) are harder to get. But it is possible when using strings, eg `"11" >> true`. 
