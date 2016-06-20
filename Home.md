@@ -18,7 +18,7 @@ Create new arrays:
 [[]] // an array with one element (another array) 
 ```
 
-### `[X][i]` – Array Access
+### `[X][i]` – Array / Object Access
 
 ```js
 [][[]]   // undefined, same as [][""]
@@ -27,9 +27,9 @@ Create new arrays:
 Later we will be able to do this:
 
 ```js
-"abc"[0] // "a" - get single letter
-[]["length"] // 0 - get property
-[]["fill"] // [].fill - get methods
+"abc"[0]     // get single letter
+[]["length"] // get property
+[]["fill"]   // get methods
 ```
 
 ## `+` – Plus Sign
@@ -51,11 +51,15 @@ The current version of JSFuck uses it a lot but we not sure, if they are fundame
 ++[ [] ][ +[] ] // 1
 ```
 
+### Getting `NaN`
+
+Incrementing `undefined` will result in not-a-number:
+
 ```
-++[][[]] // ++undefined = NaN
+++[][[]]    // ++undefined = NaN
 ```
 
-### Add Two Numbers
+### Add Numbers
 
 ```js
           1 +           1 // 2
@@ -73,7 +77,7 @@ Using this technique, we are able to access all digits:
 
 `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`   
 
-## `+[]` – Casting to String
+### `+[]` – Casting to String
 
 Combining the brackets and the plus sign, allows us to turn other values into strings.
 
@@ -87,7 +91,7 @@ Casts to String:
 ++[[]][+[]] +[] // "1"
 ```
 
-## `[i]` – Get Single Characters
+### `"word"[i]` – Get Single Characters
 
 As we have strings, we can get single characters:
 
@@ -150,7 +154,7 @@ Newly combinded characters can form method names. These can be accessed using th
 
 *Note*: The characters from "undefined", "NaN" and "Infinity" only give us access to this one method `.find`.
 
-## `method+[]` – Method Definitions
+## `method+[]` – Get Method Definitions
 
 We can cast a method to a String and get it's definition:
 
