@@ -61,7 +61,7 @@ using the Array wrapping trick
 ++[ [] ][ +[] ] // 1
 ```
 
-### Getting undefined
+### Getting `undefined`
 
 Getting an element by index in an empty array will return undefined:
 ```js
@@ -138,27 +138,26 @@ Now we can concat characters to new weords.
 "undefined"[4] // "f"
 "undefined"[5] // "i"
 "undefined"[6] // "n"
-"undefined"[8] // "d"
+"undefined"[3] // "d"
 
 // combine using +
 "f"+"i"+"n"+"d" // "find"
 ```
 
-## `"e"` – Special Numbers
+## `"e"` – Numbers in exponential notation
 
-As we have the chacter "e" from "undefined", we can use that to construct special numbers:
+As we have the chacter "e" from "undefined", we can use exponential notation to construct very big numbers and get a reference to `Infinity`:
 
 ```js
-+("1e308")     //  1e+308
-+("1e308") +[] // "1e+308"
-+("1e309")     //  Infinity
-+("1e309") +[] // "Infinity"
-
++("1e309")      //  Infinity
++("1e309") +[]  // "Infinity"
++("11e100")     //  1.1+e101
++("11e100") +[] // "1.1+e101"
 ```
 
 Resulting chars: 
 
-`I`,`f`,`i`,`n`,`t`,`y`,`+`.
+`I`,`f`,`i`,`n`,`t`,`y`,`.`,`+`.
 
 
 ## `[]["method"]` – Access Methods
