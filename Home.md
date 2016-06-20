@@ -59,7 +59,6 @@ using the Array wrapping trick
 ```
 ++[ 0  ][  0  ] // 1
 ++[ [] ][ +[] ] // 1
-++[ ++ [[]][ +[] ] ][ +[] ] // 2
 ```
 
 ### Getting undefined
