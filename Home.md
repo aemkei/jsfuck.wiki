@@ -171,7 +171,7 @@ This will return the following String:
 Resulting characters: 
 
 * `a`,`c`,`d`,`e`,`f`,`i`,`n`,`o`,`t`,`u`,`v`
-* ` `, `{`,`}`,(`,`)`,`[`,`]
+* ` `, `{`, `}`, `(`, `)`, `[`,`]`
 
 Resulting methods: 
 
