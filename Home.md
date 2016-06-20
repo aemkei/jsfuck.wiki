@@ -258,9 +258,9 @@ A more complex example is to get character "f" with `[]>+` only:
 Use booleans and bitshift operators to create numbers:
 
 ```js
-true >> false 			// 1
-true << true 				// 2
-true << true << true 	// 4
+true >> false         // 1
+true << true          // 2
+true << true << true  // 4
 ```
 
 Problem: Some number (like `5`) are harder to get. But it is possible when using strings, eg `"11" >> true`. 
