@@ -43,7 +43,7 @@ By wrapping an expression in an array then getting the element at index zero, yo
 
 ## `+` – Plus Sign
 
-This symbol is useful two, because it allows us to create number, add two values, cancat strings and (combined with '[]') create strings.
+This symbol is useful two, because it allows us to create number, add two values, concat strings and (combined with '[]') create strings.
 
 The current version of JSFuck uses it a lot but we not sure, if they are fundamental.
 
@@ -54,10 +54,21 @@ The current version of JSFuck uses it a lot but we not sure, if they are fundame
 ```
 
 ### Increment Numbers
+using the Array wrapping trick
 
 ```
 ++[ 0  ][  0  ] // 1
 ++[ [] ][ +[] ] // 1
+++[ ++ [[]][ +[] ] ][ +[] ] // 2
+```
+
+### Getting undefined
+
+Getting an element by index in an empty array will return undefined:
+```js
+undefined === [][0]
+undefined === [][ +[] ]
+undefined === [][ [] ] // will look for property _empty string_ in the array
 ```
 
 ### Getting `NaN`
