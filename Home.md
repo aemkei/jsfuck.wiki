@@ -32,6 +32,15 @@ Later we will be able to do this:
 []["fill"]   // get methods
 ```
 
+### `[X][0]` - Array wrapping trick
+
+By wrapping an expression in an array then getting the element at index zero, you can apply several operators on one expression. This means brackets `[]` can replace parenthesis `()` to isolate expressions:
+
+```js
+[X][0] === X
+++[ ++[ ++[X][0] ][0] ][0] === X + 3
+```
+
 ## `+` – Plus Sign
 
 This symbol is useful two, because it allows us to create number, add two values, cancat strings and (combined with '[]') create strings.
