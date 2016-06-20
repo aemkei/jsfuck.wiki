@@ -202,14 +202,14 @@ Resulting methods:
 **Note**: This is the output for Chrome. Firefox will output a sloghtly different string with additional linebreaks using `\n`.
 
 
-## `!` – Ampersand
+## `!` – Logical NOT operator
 
 This is the fourth character in the original JSFuck set and used to create booleans. 
 
 
-### `!X` – Create Booleans
+### `!X` – Cast to Boolean
 
-The logical "Not" operator can be used to create false and true:
+The logical "Not" operator can be used to create booelans `false` and `true`:
 
 ```js
 ![]  // false
@@ -229,7 +229,7 @@ This will give us access to more characters:
 
 `a`, `e`, `f`, `l`, `r`, `s`, `t`, `u`.
 
-And together with the set above, we will have ` {}()[]INacdefilnorstuvy` with access to these methods:
+And together with the set above, we will have `{}()[]+. INacdefilnorstuvy` with access to these methods:
 
 * `call` 
 * `concat`
@@ -247,7 +247,7 @@ And together with the set above, we will have ` {}()[]INacdefilnorstuvy` with ac
 * `slice` 
 * `sort`
 
-*Important:* We should better one of the symbols `=`, `>` or `<` to create booleans, because they are more poweful (see section "Alternatives" below).
+*Important:* We should better take one of the symbols `=`, `>` or `<` to create booleans, because they are more powerful (see section "Alternatives" below).
 
 ## `X["constructor"]` – Instance's Prototype 
 
