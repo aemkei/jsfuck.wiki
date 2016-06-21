@@ -351,7 +351,7 @@ X << Y // number
 
 A more complex example is to get character "f" with `[]>+` only:
 
-```
+```js
 [[ []<[] ] + [] ] [[]<<[]] [[]<<[]]
 [[ false ] + [] ] [     0] [     0]
 [ "false"       ] [     0] [     0]
