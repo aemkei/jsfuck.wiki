@@ -149,15 +149,17 @@ Now we can concat characters to new weords.
 As we have the character "e" from "undefined", we can use exponential notation to construct very big numbers and get a reference to `Infinity`:
 
 ```js
-+("1e309")      //  Infinity
-+("1e309") +[]  // "Infinity"
-+("11e100")     //  1.1+e101
-+("11e100") +[] // "1.1+e101"
++("1e309")         //  Infinity
++("1e309") +[]     // "Infinity"
++("11e100")        //  1.1+e101
++("11e100") +[]    // "1.1+e101"   (gives us `.`)
++("0.0000001")     //  1e-7
++("0.0000001") +[] // "1e-7"       (gives us `-`)
 ```
 
 Resulting chars: 
 
-`I`,`f`,`i`,`n`,`t`,`y`,`.`,`+`.
+`I`,`f`,`i`,`n`,`t`,`y`,`.`,`+`,`-`.
 
 
 ## `[]["method"]` – Access Methods
