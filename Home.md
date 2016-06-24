@@ -304,7 +304,7 @@ New characters:
 
 ### `number.toString(x)` – Getting any lowercase letter
 
-Number's `toString` method has an optional argument specifying the base to use, between 2 and 36. With base 36, the output is displayed with every number and lowercase letter, so we can retrieve any *lowercase *letter from base 36:
+Number's `toString` method has an optional argument specifying the base to use, between 2 and 36. With base 36, the output is displayed with every number and lowercase letter, so we can retrieve any *lowercase* letter from base 36:
 
 ```js
 "h" === 17["toString"](36)
@@ -315,11 +315,17 @@ Exposed characters: `abcdefghijklmnopqrstuvwxyz`
 
 ### `Function("code")()` – Evaluate Code
 
+Function constructor is the master key : it takes a String as argument and returns a new anonymous function with this string as function body. So it basically lets you evaluate any code as a String. This is like `eval`, without the need for a reference to the global scope (a.k.a. `window`). We can get it with `[].find ["constructor"]`.
+
+This is the first major step and an essential part of a JS-to-JSFuck compiler.
 ...
 
-### `Function("return this")()` – Window 
+### `Function("return this")()` – window 
 
-... 
+When evaluating a fresh new `function anonymous() { return this }`, we get in return the invocation context which is a reference to the global scope here: `window`
+
+Getting a reference to `window` is another huge step forward for JSFuck. With the brackets characters, we could only dig in the available objects: numbers, arrays, some functions... With a reference to the global scope, we now have access to any global variable and the inner properties of these globals.
+
 
 
 ---
