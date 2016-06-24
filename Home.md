@@ -188,7 +188,7 @@ This will return the following String:
 "function find() { [native code] }"
 ```
 
-*Note*: String representations of native functions are not part of the ECMAScript standard and slightly differ between browsers. For example, Firefox adds line breaks inside curly braces.
+*Note*: String representations of native functions are not part of the ECMAScript standard and slightly differ between browsers. For example, Firefox will output a slightly different string with additional linebreaks using `\n`.
 
 Resulting characters: 
 
@@ -199,10 +199,6 @@ Resulting methods:
 
 * `.concat` 
 * `.find`.
-
-
-**Note**: This is the output for Chrome. Firefox will output a sloghtly different string with additional linebreaks using `\n`.
-
 
 ## `!` – Logical NOT operator
 
