@@ -247,9 +247,9 @@ And together with the set above, we will have `{}()[]+. INacdefilnorstuvy` with 
 
 *Important:* We should better take one of the symbols `=`, `>` or `<` to create booleans, because they are more powerful (see section "Alternatives" below).
 
-## `X["constructor"]` – Instance's Prototype 
+## `X["constructor"]` – Primitive wrappers names
 
-With `.constructor` we have a reference to the function that created the instance's prototype.
+With `.constructor` we have a reference to the function that created the instance. For primitives values, it returns the corresponding built-in wrappers:
 
 ```js
 0       ["constructor"] // Number
@@ -259,8 +259,13 @@ false   ["constructor"] // Boolean
 [].find ["constructor"] // Function
 ```
 
-Use `+[]` to convert them to strings and we'll get more chars: 
+Use `+[]` to convert them to strings and retrieve their function name in order to get more chars: 
 
+```js
+0["constructor"]+[] === "function Number() { ..." // gives chars m and b
+```
+
+New chars available :
 `m`, `b`, `S`, `g`, `B`, `A`, `F`.
 
 … and more methods and properties:
