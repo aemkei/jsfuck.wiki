@@ -302,7 +302,7 @@ New characters:
 `j`, `<`, `>`, `=`, `"`, `/`
 
 
-### `i.toString(x)` – Getting More Characters
+### `number.toString(x)` – Getting any lowercase letter
 
 Number's `toString` method has an optional argument specifying the base to use, between 2 and 36. With base 36, the output is displayed with every number and lowercase letter, so we can retrieve any *lowercase *letter from base 36:
 
