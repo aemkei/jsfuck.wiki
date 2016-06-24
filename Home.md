@@ -304,7 +304,14 @@ New characters:
 
 ### `i.toString(x)` – Getting More Characters
 
+Number's `toString` method has an optional argument specifying the base to use, between 2 and 36. With base 36, the output is displayed with every number and lowercase letter, so we can retrieve any *lowercase *letter from base 36:
+
+```js
+"h" === 17["toString"](36)
+"x" === 33["toString"](36)
 ...
+```
+Exposed characters: `abcdefghijklmnopqrstuvwxyz`
 
 ### `Function("code")()` – Evaluate Code
 
