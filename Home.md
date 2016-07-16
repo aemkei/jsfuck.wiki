@@ -2,7 +2,7 @@
 
 This wiki should document the different approaches to run any JavaScript with the smallest subset of characters.
 
-Note: Currently W.I.P. for a better explanation, read the [Esolang Wiki](https://esolangs.org/wiki/JSFuck) or watch the [Xchars.js](http://slides.com/sylvainpv/xchars-js/) slides.
+**Note:** Feel free to join the discussion here: https://gitter.im/aemkei/jsfuck
 
 ## `[]` – Brackets
 
@@ -414,3 +414,15 @@ A+"" // will execute A.pop
 Note: There is no way to pass arguments and it requires to `=` be present in our basic alphabet. And it only works for methods that return basic types.
 
 So far the only use-case is to wire `.toSource` in Firefox to get special characters like the backslash `\`. 
+
+
+# Further Readings
+
+JSFuck was not the first approach! Many people around the world are trying to break the so-called "Wall".
+
+* [Esolang Wiki: JSFuck](https://esolangs.org/wiki/JSFuck) 
+* [sla.ckers.org](http://sla.ckers.org/forum/read.php?24,32930) – Original Discussion
+* [Xchars.js](http://slides.com/sylvainpv/xchars-js/) – Sylvain Pollet-Villard
+* [Non Alphanumeric JavaScript](http://patriciopalladino.com/blog/2012/08/09/non-alphanumeric-javascript.html) – Patricio Palladino
+* [Non-alphanumeric code](http://www.businessinfo.co.uk/labs/talk/Nonalpha.pdf) – Gareth Heyes
+* [Executing non-alphanumeric JavaScript without parenthesis](http://blog.portswigger.net/2016/07/executing-non-alphanumeric-javascript.html) – Portswigger
