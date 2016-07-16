@@ -43,9 +43,9 @@ By wrapping an expression in an array then getting the element at index zero, yo
 
 ## `+` – Plus Sign
 
-This symbol is useful two, because it allows us to create number, add two values, concat strings and (combined with '[]') create strings.
+This symbol is useful two, because it allows us to create number, add two values, concatenating strings and (combined with '[]') create strings.
 
-The current version of JSFuck uses it a lot but we not sure, if they are fundamental.
+The current version of JSFuck uses it a lot but we not sure if they are fundamental.
 
 ### Cast to Number
 
@@ -131,7 +131,7 @@ Since we have "NaN" and "undefined", we got the following characters:
 
 ## `+` – Combine Characters
 
-Now we can concat characters to new weords.
+Now we can concat characters to new words.
 
 ```js
 // can be written using []+ only:
@@ -188,7 +188,7 @@ This will return the following String:
 "function find() { [native code] }"
 ```
 
-*Note*: String representations of native functions are not part of the ECMAScript standard and slightly differ between browsers. For example, Firefox will output a slightly different string with additional linebreaks using `\n`.
+*Note*: String representations of native functions are not part of the ECMAScript standard and slightly differ between browsers. For example, Firefox will output a slightly different string with additional line breaks using `\n`.
 
 Resulting characters: 
 
@@ -315,7 +315,7 @@ Exposed characters: `abcdefghijklmnopqrstuvwxyz`
 
 ### `Function("code")()` – Evaluate Code
 
-Function constructor is the master key : it takes a String as argument and returns a new anonymous function with this string as function body. So it basically lets you evaluate any code as a String. This is like `eval`, without the need for a reference to the global scope (a.k.a. `window`). We can get it with `[].find ["constructor"]`.
+Function constructor is the master key : it takes a String as argument and returns a new anonymous function with this string as the function body. So it basically lets you evaluate any code as a String. This is like `eval`, without the need for a reference to the global scope (a.k.a. `window`). We can get it with `[].find ["constructor"]`.
 
 This is the first major step and an essential part of a JS-to-JSFuck compiler.
 ...
@@ -325,7 +325,6 @@ This is the first major step and an essential part of a JS-to-JSFuck compiler.
 When evaluating a fresh new `function anonymous() { return this }`, we get in return the invocation context which is a reference to the global scope here: `window`
 
 Getting a reference to `window` is another huge step forward for JSFuck. With the brackets characters, we could only dig in the available objects: numbers, arrays, some functions... With a reference to the global scope, we now have access to any global variable and the inner properties of these globals.
-
 
 
 ---
@@ -374,7 +373,6 @@ A more complex example is to get character "f" with `[]>+` only:
   "false"                  [     0]
 ```
 
-
 ## Numbers
 
 Use booleans and bitshift operators to create numbers:
@@ -386,3 +384,33 @@ true << true << true  // 4
 ```
 
 Problem: Some number (like `5`) are harder to get. But it is possible when using strings, eg `"11" >> true`. 
+
+## Execute Function
+
+### Using Backticks
+
+Instead of using opening and closing parentheses, we could use backticks ` to execute functions. In ES6 they can be used to interpolate strings and tagged template literals.
+
+```js
+([]["entries"]``).constructor // Object
+```
+
+This would give us characters from "Object" and access to its methods.
+
+Unfortunately, we can only pass a single string (from our basic alphabet eg. `[]!+`) as the parameter. It is not possible to call methods with multiple arguments or precompiled string. To do that, we have to use expression interpolation using `${}` which would introduce new characters.
+
+The possibilities of backticks were discussed in detail [in the Gitter chat room](https://gitter.im/aemkei/jsfuck).
+
+### Mapping `toString`
+
+Another approach executing functions without parentheses would be to map the `.toString` or `.toValue` method and call implicitly.
+
+```js
+A=[]
+A["toString"]=A["pop"]
+A+"" // will execute A.pop
+```
+
+Note: There is no way to pass arguments and it requires to `=` be present in our basic alphabet. And it only works for methods that return basic types.
+
+So far the only use-case is to wire `.toSource` in Firefox to get special characters like the backslash `\`. 
